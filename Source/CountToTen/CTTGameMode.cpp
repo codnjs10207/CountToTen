@@ -1,4 +1,5 @@
 #include "CTTGameMode.h"
+#include "CTTTugRoom.h"
 #include "CTTTugScreen.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -21,7 +22,8 @@ void ACTTGameMode::BeginPlay()
 		return;
 	}
 
-	Viewport->AddViewportWidgetContent(SNew(SCTTTugScreen));
+	ACTTTugRoom* Room = GetWorld()->SpawnActor<ACTTTugRoom>();
+	Viewport->AddViewportWidgetContent(SNew(SCTTTugScreen, Room));
 	Player->SetShowMouseCursor(true);
 	Player->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false));
 }
