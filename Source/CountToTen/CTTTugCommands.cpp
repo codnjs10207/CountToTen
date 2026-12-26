@@ -6,7 +6,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogCTTTug, Log, All);
 
 namespace
 {
-	// shortcut: 콘솔 확인용이라 판이 전역에 하나뿐이다. UI를 붙일 때 GameMode로 옮긴다.
+	// 콘솔 확인용 판. 화면(SCTTTugScreen)의 판과는 따로 돈다.
 	TOptional<FCTTTugMatch> Match;
 
 	void LogRound()
